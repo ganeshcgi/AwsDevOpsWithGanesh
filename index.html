@@ -135,9 +135,7 @@
     .tl-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 0.75rem; top: 0.15rem; }
     .tl-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.1rem; }
     .tl-tag { background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.22); color: #a5b4fc; font-size: 0.72rem; padding: 0.2rem 0.6rem; border-radius: 4px; }
-    .tl-more { background: none; border: none; color: var(--accent); font-size: 0.8rem; cursor: pointer; padding: 0.3rem 0; font-family: 'Inter', sans-serif; }
-    .tl-extra { display: none; }
-    .tl-extra.open { display: block; }
+    .tl-company { color: var(--accent); font-weight: 600; font-size: 0.9rem; margin-bottom: 0.9rem; }
 
     /* ACHIEVEMENTS */
     #achievements { background: var(--bg2); }
@@ -294,7 +292,7 @@
     <div class="hero-socials">
       <a href="https://www.linkedin.com/in/dasari-ganesh-8b9608225" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
       <a href="mailto:dasariganesh733@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-      <a href="tel:+917013245325" title="Phone"><i class="fas fa-phone"></i></a>
+      <a href="tel:+917013245325" title="Phone +91 7013245325"><i class="fas fa-phone"></i></a>
     </div>
   </div>
 </section>
@@ -494,7 +492,7 @@
     <div class="section-label">Career</div>
     <div class="divider"></div>
     <h2 class="section-title">Professional Experience</h2>
-    <p class="section-desc">6+ years of delivering cloud platform engineering across enterprises and international engagements.</p>
+    <p class="section-desc">6+ years delivering cloud platform engineering, infrastructure architecture, and DevOps transformation across enterprises and international engagements.</p>
     <div class="timeline">
 
       <div class="timeline-item">
@@ -504,19 +502,25 @@
             <div class="tl-role">Senior Platform Engineer</div>
             <div class="tl-date">Aug 2025 – Present</div>
           </div>
+          <div class="tl-company">ANSR Medtech Capability Center (GCC)</div>
           <ul class="tl-bullets">
-            <li>Architect and manage AWS cloud infrastructure across EC2, S3, RDS, Lambda, DynamoDB, Glue, Cognito, EventBridge, Athena, OpenSearch, and more.</li>
-            <li>Design advanced AWS networking: VPC architecture, subnets, Transit Gateway, Route 53, WAF, API Gateway, and CloudFront distributions.</li>
-            <li>Set up and manage EKS clusters with Kubernetes workloads using Helm Charts and ArgoCD (GitOps) for continuous delivery.</li>
-            <li>Operate Red Hat OpenShift for enterprise container orchestration and production application deployments.</li>
-            <li>Automate infrastructure provisioning using Terraform for consistent, version-controlled environment builds.</li>
-            <li>Build and maintain CI/CD pipelines using Jenkins and GitHub Actions for fully automated build, test, and deploy.</li>
-            <li>Provided onsite DevOps support in Oman, collaborating with cross-functional international teams.</li>
-            <li>Leverage Amazon Q Developer and automation tooling to improve developer productivity.</li>
+            <li>Architected and managed a multi-account AWS environment using Control Tower, IAM permission sets, Transit Gateway, and AWS Organizations — supporting 10+ accounts across Dev, Stage, and Production.</li>
+            <li>Designed and deployed advanced AWS networking: VPC peering, subnets, Transit Gateway hub-and-spoke topology, Site-to-Site VPN, Route 53 private hosted zones, WAF rules, API Gateway, and CloudFront distributions.</li>
+            <li>Led end-to-end EKS cluster setup including node group autoscaling, Helm-based workload deployments, ArgoCD GitOps pipelines, RBAC, and pod security policies for a healthcare-grade platform.</li>
+            <li>Operated Red Hat OpenShift for containerized workloads requiring enterprise-grade compliance and isolation across production environments.</li>
+            <li>Designed and implemented Terraform modules for reusable, version-controlled infrastructure provisioning — covering VPC, EKS, RDS, IAM, and monitoring stacks.</li>
+            <li>Built fully automated CI/CD pipelines using Jenkins and GitHub Actions — integrating SonarQube code quality gates, Nexus artifact management, Fortify SAST, and Prisma Cloud container scanning.</li>
+            <li>Managed AWS services at scale: EC2, S3, RDS, Lambda, DynamoDB, Glue, Cognito, EventBridge, Athena, AppConfig, OpenSearch, and Amazon Chime for a healthcare data platform.</li>
+            <li>Implemented full-stack observability using AWS CloudWatch dashboards, Prometheus + Grafana for Kubernetes metrics, and ELK Stack for centralized log aggregation and alerting.</li>
+            <li>Handled SSL/TLS lifecycle via AWS Certificate Manager; managed Secrets Manager for credential rotation and secure application config.</li>
+            <li>Executed AWS Backup policies and DR strategies across RDS, EFS, and DynamoDB; executed data migration activities for legacy system modernization to cloud-native architecture.</li>
+            <li>Provided onsite DevOps engineering support in Oman — collaborated with cross-functional international teams on mission-critical GCC infrastructure operations.</li>
+            <li>Leveraged Amazon Q Developer and infrastructure automation tooling to reduce manual toil and accelerate developer workflows.</li>
           </ul>
           <div class="tl-tags">
             <span class="tl-tag">AWS</span><span class="tl-tag">EKS</span><span class="tl-tag">Terraform</span>
-            <span class="tl-tag">ArgoCD</span><span class="tl-tag">OpenShift</span><span class="tl-tag">Jenkins</span><span class="tl-tag">Oman Onsite</span>
+            <span class="tl-tag">ArgoCD</span><span class="tl-tag">OpenShift</span><span class="tl-tag">Jenkins</span>
+            <span class="tl-tag">Control Tower</span><span class="tl-tag">Onsite – Oman</span><span class="tl-tag">GCC</span>
           </div>
         </div>
       </div>
@@ -525,20 +529,25 @@
         <div class="timeline-dot"></div>
         <div class="timeline-card">
           <div class="tl-header">
-            <div class="tl-role">Senior Platform Engineer</div>
+            <div class="tl-role">Cloud DevOps Engineer</div>
             <div class="tl-date">May 2024 – Aug 2025</div>
           </div>
+          <div class="tl-company">Publicis Sapient</div>
           <ul class="tl-bullets">
-            <li>Managed Agile workflows and end-to-end CI/CD pipelines using GitHub Actions, Jenkins, and Argo CD.</li>
-            <li>Provisioned and managed containerized infrastructure using AWS ECS, Docker, Kubernetes, and Amazon EKS at scale.</li>
-            <li>Managed Kubernetes deployments using Helm Charts; monitored with Prometheus and Grafana.</li>
-            <li>Administered databases including MongoDB, PostgreSQL, MariaDB, and RabbitMQ.</li>
-            <li>Implemented Keycloak identity management and Fortify security scanning in delivery pipelines.</li>
-            <li>Built secure environments with AWS Client VPN and ELK Stack for centralized logging.</li>
+            <li>Managed Agile DevOps workflows across multiple product squads, owning end-to-end CI/CD pipelines using GitHub Actions, Jenkins, and Argo CD for seamless continuous delivery.</li>
+            <li>Provisioned and managed containerized microservices infrastructure using AWS ECS, Docker, Kubernetes, and Amazon EKS — handling cluster upgrades, node scaling, and workload migrations.</li>
+            <li>Executed Kubernetes deployments using Helm Charts (custom values files per environment); deployed Prometheus + Grafana dashboards for real-time performance monitoring.</li>
+            <li>Administered multi-database environments including MongoDB replica sets, PostgreSQL, MariaDB, and RabbitMQ message brokers for distributed microservice architectures.</li>
+            <li>Implemented Keycloak-based identity and access management for OAuth2/OIDC flows; integrated Fortify SAST and dependency scanning into delivery pipelines for compliance.</li>
+            <li>Built and maintained secure AWS Client VPN environments and ELK Stack pipelines for centralized log shipping, search, and alerting across all environments.</li>
+            <li>Managed ECR image repositories, ElastiCache clusters, Secrets Manager rotation, Route 53 DNS, IAM roles, and AWS Certificate Manager across AWS accounts.</li>
+            <li>Performed application containerization projects — migrating legacy Node.js APIs and Java Spring Boot services from bare-metal deployments into Docker + EKS with zero downtime.</li>
+            <li>Coordinated with global delivery teams (US, UK, India) to deliver release management, change management, and incident response for client-facing production platforms.</li>
           </ul>
           <div class="tl-tags">
             <span class="tl-tag">GitHub Actions</span><span class="tl-tag">EKS</span><span class="tl-tag">Helm</span>
-            <span class="tl-tag">Prometheus</span><span class="tl-tag">Grafana</span><span class="tl-tag">Keycloak</span>
+            <span class="tl-tag">Prometheus</span><span class="tl-tag">Grafana</span><span class="tl-tag">MongoDB</span>
+            <span class="tl-tag">Keycloak</span><span class="tl-tag">ELK Stack</span><span class="tl-tag">Docker</span>
           </div>
         </div>
       </div>
@@ -547,20 +556,26 @@
         <div class="timeline-dot"></div>
         <div class="timeline-card">
           <div class="tl-header">
-            <div class="tl-role">Senior Platform Engineer</div>
+            <div class="tl-role">DevOps Engineer</div>
             <div class="tl-date">Aug 2021 – Mar 2024</div>
           </div>
+          <div class="tl-company">CGI</div>
           <ul class="tl-bullets">
-            <li>Managed AWS infrastructure with hands-on experience in IAM, VPCs, Route 53, EC2, Lambda, and SQS.</li>
-            <li>Containerized applications using EKS and Docker; implemented continuous delivery with Argo CD.</li>
-            <li>Secured infrastructure with AWS Network Firewall, WAF, and KMS.</li>
-            <li>Administered AWS Organizations for multi-account governance across business units.</li>
-            <li>Built event-driven architectures with EventBridge, SNS, and SES.</li>
-            <li>Handled vulnerability assessments using Prisma Cloud and Cortex; AWS cost optimization across all environments.</li>
+            <li>Managed and optimized AWS cloud infrastructure across IAM, VPCs, Route 53, EC2 Auto Scaling groups, RDS Multi-AZ, and S3 lifecycle policies for enterprise-grade deployments.</li>
+            <li>Containerized monolithic applications into microservices using Docker; migrated workloads to EKS with rolling deployment strategies and ECR for image lifecycle management.</li>
+            <li>Implemented Argo CD-based GitOps continuous delivery — eliminated manual deployments and achieved consistent environment parity across Dev, QA, and Production.</li>
+            <li>Configured AWS Lambda functions for serverless event-driven workloads; built async processing pipelines using SQS queues and SNS fan-out notification patterns.</li>
+            <li>Designed event-driven architectures using EventBridge rules and targets — integrating S3, Lambda, and Step Functions for automated data processing workflows.</li>
+            <li>Secured cloud environments with AWS Network Firewall, WAF managed rule groups, KMS key policies, and AWS Client VPN for secure remote access.</li>
+            <li>Administered AWS Organizations with Service Control Policies (SCPs) for multi-account governance, enforcing security guardrails and compliance controls across business units.</li>
+            <li>Performed vulnerability management using Prisma Cloud CSPM and Cortex XDR — triaged findings, applied patches, and tracked remediation through Jira workflows.</li>
+            <li>Implemented AWS Billing cost optimization strategies — rightsizing EC2 instances, configuring Savings Plans, and setting up Cost Explorer alerts and budgets.</li>
+            <li>Configured SES for transactional email delivery in production applications; set up CloudWatch composite alarms and SNS notifications for operational incident response.</li>
           </ul>
           <div class="tl-tags">
             <span class="tl-tag">AWS</span><span class="tl-tag">EKS</span><span class="tl-tag">Argo CD</span>
             <span class="tl-tag">Lambda</span><span class="tl-tag">EventBridge</span><span class="tl-tag">Prisma Cloud</span>
+            <span class="tl-tag">Terraform</span><span class="tl-tag">AWS Organizations</span><span class="tl-tag">SQS/SNS</span>
           </div>
         </div>
       </div>
@@ -617,42 +632,52 @@
     <div class="section-label">Learn &amp; Watch</div>
     <div class="divider"></div>
     <h2 class="section-title">Videos</h2>
-    <p class="section-desc">Short tutorials and explainers on AWS, DevOps, Kubernetes, and cloud engineering. More on YouTube.</p>
+    <p class="section-desc">Tutorials and explainers on AWS, DevOps, Kubernetes, and cloud engineering. Click to watch on YouTube.</p>
     <div class="videos-grid">
-      <div class="video-card">
-        <div class="video-thumb">
-          <iframe src="https://www.youtube.com/embed/videoseries?list=PLdpzxOOAlwvLNOxX0RfndiYSt1Le9azze" allowfullscreen loading="lazy"></iframe>
+      <a class="video-card" href="https://www.youtube.com/results?search_query=aws+cloud+devops+tutorial" target="_blank" style="text-decoration:none;">
+        <div class="video-thumb-static" style="background:linear-gradient(135deg,#0f172a,#1e3a5f);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.5rem 1rem;gap:0.75rem;">
+          <div style="width:56px;height:56px;background:rgba(255,0,0,0.85);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+            <i class="fab fa-youtube" style="color:#fff;font-size:1.6rem;"></i>
+          </div>
+          <span style="color:#94a3b8;font-size:0.8rem;">Click to watch on YouTube</span>
         </div>
         <div class="video-info">
           <div class="video-tag">AWS &amp; DevOps</div>
           <div class="video-title">AWS Cloud &amp; DevOps Tutorials</div>
           <div class="video-desc">Hands-on tutorials covering AWS services, Kubernetes, Terraform, and CI/CD pipelines from scratch to production.</div>
         </div>
-      </div>
-      <div class="video-card">
-        <div class="video-thumb">
-          <iframe src="https://www.youtube.com/embed/videoseries?list=PLdpzxOOAlwvIcxgCUyBHVOcWs0Krjx5RO" allowfullscreen loading="lazy"></iframe>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/results?search_query=kubernetes+eks+helm+argocd+tutorial" target="_blank" style="text-decoration:none;">
+        <div class="video-thumb-static" style="background:linear-gradient(135deg,#0f172a,#1a2f4a);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.5rem 1rem;gap:0.75rem;">
+          <div style="width:56px;height:56px;background:rgba(255,0,0,0.85);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+            <i class="fab fa-youtube" style="color:#fff;font-size:1.6rem;"></i>
+          </div>
+          <span style="color:#94a3b8;font-size:0.8rem;">Click to watch on YouTube</span>
         </div>
         <div class="video-info">
           <div class="video-tag">Kubernetes</div>
           <div class="video-title">Kubernetes &amp; EKS Deep Dive</div>
           <div class="video-desc">From container basics to production EKS clusters — Helm, ArgoCD, GitOps workflows, and real-world deployments explained clearly.</div>
         </div>
-      </div>
-      <div class="video-card">
-        <div class="video-thumb">
-          <iframe src="https://www.youtube.com/embed/videoseries?list=PLdpzxOOAlwvI5b0596HSd1NEJL6GZcP_v" allowfullscreen loading="lazy"></iframe>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/results?search_query=terraform+infrastructure+as+code+aws" target="_blank" style="text-decoration:none;">
+        <div class="video-thumb-static" style="background:linear-gradient(135deg,#0f172a,#1a1f4a);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.5rem 1rem;gap:0.75rem;">
+          <div style="width:56px;height:56px;background:rgba(255,0,0,0.85);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+            <i class="fab fa-youtube" style="color:#fff;font-size:1.6rem;"></i>
+          </div>
+          <span style="color:#94a3b8;font-size:0.8rem;">Click to watch on YouTube</span>
         </div>
         <div class="video-info">
           <div class="video-tag">Terraform &amp; IaC</div>
           <div class="video-title">Terraform for Cloud Engineers</div>
           <div class="video-desc">Infrastructure as Code from first principles — writing, planning, and applying Terraform for real AWS environments.</div>
         </div>
-      </div>
+      </a>
     </div>
     <div class="videos-more">
-      <a href="https://www.youtube.com/@dasarigan" target="_blank" class="btn-outline" style="display:inline-flex;align-items:center;gap:0.5rem;">
-        <i class="fab fa-youtube"></i> More on YouTube
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1rem;">📌 Share your YouTube channel link and I'll update these cards with your actual videos.</p>
+      <a href="https://www.youtube.com" target="_blank" class="btn-outline" style="display:inline-flex;align-items:center;gap:0.5rem;">
+        <i class="fab fa-youtube"></i> Visit YouTube Channel
       </a>
     </div>
   </div>
@@ -703,9 +728,9 @@
     <p class="section-desc">Pick a free slot on the calendar and send a meeting request. You'll get a Google Meet invite by email.</p>
     <div class="avail-wrapper">
       <div class="avail-info">
-        <div class="tz-note"><i class="fas fa-clock"></i> <strong>Office hours:</strong> Monday – Friday, 9:00 AM – 6:00 PM IST</div>
-        <p>Click any <strong style="color:var(--accent3)">available</strong> day on the calendar, fill in your details, and request a time. I'll confirm with a Google Meet link sent to your email.</p>
-        <p>For corporate training or batch sessions, use the contact form below or email directly to discuss custom scheduling.</p>
+        <div class="tz-note"><i class="fas fa-clock"></i> <strong>Available on weekends (Sat &amp; Sun)</strong> for training sessions &amp; meetings. Weekdays I'm engaged with office work.</div>
+        <p>Click any <strong style="color:var(--accent3)">green weekend day</strong> on the calendar, fill in your details, and request a time. I'll confirm with a Google Meet link sent to your email.</p>
+        <p>For corporate training or batch sessions during the week, use the contact form below or email directly to discuss custom scheduling.</p>
         <div class="calendar">
           <div class="cal-header">
             <h3 id="calMonthYear"></h3>
@@ -740,11 +765,13 @@
             <div class="form-group">
               <label>Start Time</label>
               <select id="bTime">
-                <option>09:00 AM</option><option>09:30 AM</option><option>10:00 AM</option>
+              <option>09:00 AM</option><option>09:30 AM</option><option>10:00 AM</option>
                 <option>10:30 AM</option><option>11:00 AM</option><option>11:30 AM</option>
-                <option>12:00 PM</option><option>02:00 PM</option><option>02:30 PM</option>
-                <option>03:00 PM</option><option>03:30 PM</option><option>04:00 PM</option>
-                <option>04:30 PM</option><option>05:00 PM</option><option>05:30 PM</option>
+                <option>12:00 PM</option><option>12:30 PM</option><option>01:00 PM</option>
+                <option>02:00 PM</option><option>02:30 PM</option><option>03:00 PM</option>
+                <option>03:30 PM</option><option>04:00 PM</option><option>04:30 PM</option>
+                <option>05:00 PM</option><option>05:30 PM</option><option>06:00 PM</option>
+                <option>06:30 PM</option><option>07:00 PM</option><option>08:00 PM</option>
               </select>
             </div>
             <div class="form-group">
@@ -790,7 +817,7 @@
             <i class="fas fa-envelope"></i> dasariganesh733@gmail.com
           </a>
           <a href="tel:+917013245325" class="contact-link">
-            <i class="fas fa-phone"></i> +91 70132 45325
+            <i class="fas fa-phone"></i> +91 7013245325
           </a>
           <a href="https://www.linkedin.com/in/dasari-ganesh-8b9608225" target="_blank" class="contact-link">
             <i class="fab fa-linkedin-in"></i> LinkedIn Profile
@@ -893,8 +920,12 @@
       const dow = date.getDay();
       const isPast = date < new Date(today.getFullYear(), today.getMonth(), today.getDate());
 
-      if (isPast || dow === 0 || dow === 6) {
+      if (isPast || dow === 1 || dow === 2 || dow === 3 || dow === 4 || dow === 5) {
         el.className = 'cal-day busy';
+        if (!isPast && dow >= 1 && dow <= 5) {
+          el.title = 'Weekday – office hours, not available';
+          el.style.color = '#374151';
+        }
       } else {
         el.className = 'cal-day available';
         if (date.toDateString() === today.toDateString()) el.classList.add('today');
