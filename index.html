@@ -291,7 +291,7 @@
     </div>
     <div class="hero-socials">
       <a href="https://www.linkedin.com/in/dasari-ganesh-8b9608225" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-      <a href="mailto:dasariganesh733@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+      <a href="mailto:dasariganesh766@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
       <a href="tel:+917019403024" title="Phone +91 7019403024"><i class="fas fa-phone"></i></a>
     </div>
   </div>
@@ -749,21 +749,23 @@
         <h3>Book a Meeting</h3>
         <p>Choose a time and send a request. I'll accept and you'll get a Google Meet invite.</p>
         <div class="selected-time" id="selectedTimeDisplay">📅 Select a date from the calendar</div>
-        <form id="bookingForm" onsubmit="submitBooking(event)">
+        <form id="bookingForm" action="https://formspree.io/f/xwlbaqrz" method="POST" onsubmit="submitBooking(event)">
+          <input type="hidden" name="_subject" value="New Meeting Request from Portfolio" />
+          <input type="hidden" name="Selected Date" id="bDateHidden" value="Not selected" />
           <div class="form-row">
             <div class="form-group">
               <label>Your Name *</label>
-              <input type="text" id="bName" placeholder="Full name" required />
+              <input type="text" name="Name" id="bName" placeholder="Full name" required />
             </div>
             <div class="form-group">
               <label>Email *</label>
-              <input type="email" id="bEmail" placeholder="your@email.com" required />
+              <input type="email" name="Email" id="bEmail" placeholder="your@email.com" required />
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label>Start Time</label>
-              <select id="bTime">
+              <select name="Start Time" id="bTime">
               <option>09:00 AM</option><option>09:30 AM</option><option>10:00 AM</option>
                 <option>10:30 AM</option><option>11:00 AM</option><option>11:30 AM</option>
                 <option>12:00 PM</option><option>12:30 PM</option><option>01:00 PM</option>
@@ -775,22 +777,22 @@
             </div>
             <div class="form-group">
               <label>Duration</label>
-              <select id="bDuration">
+              <select name="Duration" id="bDuration">
                 <option>30 minutes</option><option>1 hour</option><option>1.5 hours</option><option>2 hours</option>
               </select>
             </div>
           </div>
           <div class="form-group mb75">
             <label>Topic *</label>
-            <input type="text" id="bTopic" placeholder="e.g. AWS training, Kubernetes session, DevOps consulting" required />
+            <input type="text" name="Topic" id="bTopic" placeholder="e.g. AWS training, Kubernetes session, DevOps consulting" required />
           </div>
           <div class="form-group mb75">
             <label>Company / LinkedIn (optional)</label>
-            <input type="text" id="bCompany" placeholder="Company name or LinkedIn URL" />
+            <input type="text" name="Company or LinkedIn" id="bCompany" placeholder="Company name or LinkedIn URL" />
           </div>
           <div class="form-group mb75">
             <label>Note (optional)</label>
-            <textarea id="bNote" placeholder="Anything I should know beforehand"></textarea>
+            <textarea name="Note" id="bNote" placeholder="Anything I should know beforehand"></textarea>
           </div>
           <button type="submit" class="btn-book">Request This Time</button>
           <div class="form-note">I'll email you to confirm the meeting. Your details are only used to arrange this session.</div>
@@ -812,8 +814,8 @@
         <p>Looking for a Cloud &amp; DevOps trainer for your institute or team? Need consulting on AWS architecture, Kubernetes setup, or CI/CD pipelines? Or just have a question? Send me a message.</p>
         <p>I work with training institutes, corporate teams, and individual engineers. Whether it's a one-time session, a full course, or an ongoing consulting engagement — I'd be glad to hear from you.</p>
         <div class="contact-links">
-          <a href="mailto:dasariganesh733@gmail.com" class="contact-link">
-            <i class="fas fa-envelope"></i> dasariganesh733@gmail.com
+          <a href="mailto:dasariganesh766@gmail.com" class="contact-link">
+            <i class="fas fa-envelope"></i> dasariganesh766@gmail.com
           </a>
           <a href="tel:+917019403024" class="contact-link">
             <i class="fas fa-phone"></i> +91 7019403024
@@ -821,7 +823,7 @@
           <a href="https://www.linkedin.com/in/dasari-ganesh-8b9608225" target="_blank" class="contact-link">
             <i class="fab fa-linkedin-in"></i> LinkedIn Profile
           </a>
-          <a href="mailto:dasariganesh733@gmail.com?subject=Meeting Request" class="contact-link">
+          <a href="mailto:dasariganesh766@gmail.com?subject=Meeting Request" class="contact-link">
             <i class="fas fa-video"></i> Request a Google Meet
           </a>
         </div>
@@ -829,20 +831,21 @@
       <div class="contact-form">
         <h3>Send a Message</h3>
         <p>Questions, training enquiries, job opportunities, or anything else.</p>
-        <form id="contactForm" onsubmit="submitContact(event)">
+        <form id="contactForm" action="https://formspree.io/f/xrpkrlyv" method="POST" onsubmit="submitContact(event)">
+          <input type="hidden" name="_subject" value="New Contact Message from Portfolio" />
           <div class="form-row mb75">
             <div class="form-group">
               <label>Your Name *</label>
-              <input type="text" id="cName" placeholder="Full name" required />
+              <input type="text" name="Name" id="cName" placeholder="Full name" required />
             </div>
             <div class="form-group">
               <label>Email *</label>
-              <input type="email" id="cEmail" placeholder="your@email.com" required />
+              <input type="email" name="Email" id="cEmail" placeholder="your@email.com" required />
             </div>
           </div>
           <div class="form-group mb75">
             <label>What's it about?</label>
-            <select id="cSubject">
+            <select name="Subject" id="cSubject">
               <option>Training Enquiry</option>
               <option>AWS Consulting</option>
               <option>DevOps Consulting</option>
@@ -853,15 +856,15 @@
           </div>
           <div class="form-group mb75">
             <label>Company / LinkedIn (optional)</label>
-            <input type="text" id="cCompany" placeholder="Company name or LinkedIn URL" />
+            <input type="text" name="Company or LinkedIn" id="cCompany" placeholder="Company name or LinkedIn URL" />
           </div>
           <div class="form-group mb75">
             <label>Phone (optional)</label>
-            <input type="tel" id="cPhone" placeholder="+91 00000 00000" />
+            <input type="tel" name="Phone" id="cPhone" placeholder="+91 00000 00000" />
           </div>
           <div class="form-group mb75">
             <label>Message *</label>
-            <textarea id="cMessage" placeholder="What would you like to tell me?" style="min-height:100px;" required></textarea>
+            <textarea name="Message" id="cMessage" placeholder="What would you like to tell me?" style="min-height:100px;" required></textarea>
           </div>
           <button type="submit" class="btn-send">Send Message</button>
           <div class="success-msg" id="contactSuccess">✅ Message sent! I'll get back to you within 24 hours.</div>
@@ -951,60 +954,24 @@
 
   // ── BOOKING FORM ──
   function submitBooking(e) {
-    e.preventDefault();
-    const name = document.getElementById('bName').value;
-    const email = document.getElementById('bEmail').value;
-    const time = document.getElementById('bTime').value;
-    const duration = document.getElementById('bDuration').value;
-    const topic = document.getElementById('bTopic').value;
-    const company = document.getElementById('bCompany').value;
-    const note = document.getElementById('bNote').value;
     const dateStr = selectedDate ? selectedDate.toLocaleDateString('en-IN', {weekday:'long',year:'numeric',month:'long',day:'numeric'}) : 'Date not selected';
-
-    const subject = encodeURIComponent('Meeting Request: ' + topic);
-    const body = encodeURIComponent(
-      'Meeting Request\n\nFrom: ' + name +
-      '\nEmail: ' + email +
-      '\nDate: ' + dateStr +
-      '\nTime: ' + time +
-      '\nDuration: ' + duration +
-      '\nTopic: ' + topic +
-      (company ? '\nCompany/LinkedIn: ' + company : '') +
-      (note ? '\nNote: ' + note : '') +
-      '\n\nPlease confirm with a Google Meet link.'
-    );
-
-    window.location.href = 'mailto:dasariganesh733@gmail.com?subject=' + subject + '&body=' + body;
-    document.getElementById('bookSuccess').style.display = 'block';
-    document.getElementById('bookingForm').reset();
-    document.getElementById('selectedTimeDisplay').textContent = '📅 Select a date from the calendar';
-    selectedDate = null;
-    document.querySelectorAll('.cal-day.selected').forEach(e => e.classList.remove('selected'));
+    document.getElementById('bDateHidden').value = dateStr;
+    // let form POST to Formspree naturally, then show success
+    setTimeout(function() {
+      document.getElementById('bookSuccess').style.display = 'block';
+      document.getElementById('bookingForm').reset();
+      document.getElementById('selectedTimeDisplay').textContent = '📅 Select a date from the calendar';
+      selectedDate = null;
+      document.querySelectorAll('.cal-day.selected').forEach(el => el.classList.remove('selected'));
+    }, 800);
   }
 
   // ── CONTACT FORM ──
   function submitContact(e) {
-    e.preventDefault();
-    const name = document.getElementById('cName').value;
-    const email = document.getElementById('cEmail').value;
-    const subject = document.getElementById('cSubject').value;
-    const company = document.getElementById('cCompany').value;
-    const phone = document.getElementById('cPhone').value;
-    const message = document.getElementById('cMessage').value;
-
-    const mailSubject = encodeURIComponent(subject + ' — ' + name);
-    const mailBody = encodeURIComponent(
-      'Name: ' + name +
-      '\nEmail: ' + email +
-      '\nSubject: ' + subject +
-      (company ? '\nCompany/LinkedIn: ' + company : '') +
-      (phone ? '\nPhone: ' + phone : '') +
-      '\n\nMessage:\n' + message
-    );
-
-    window.location.href = 'mailto:dasariganesh733@gmail.com?subject=' + mailSubject + '&body=' + mailBody;
-    document.getElementById('contactSuccess').style.display = 'block';
-    document.getElementById('contactForm').reset();
+    setTimeout(function() {
+      document.getElementById('contactSuccess').style.display = 'block';
+      document.getElementById('contactForm').reset();
+    }, 800);
   }
 
   // ── SCROLL TOP ──
