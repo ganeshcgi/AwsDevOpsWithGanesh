@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dasari Ganesh | Senior Platform Engineer</title>
+  <title>Dasari Ganesh | Senior Platform Engineer – Cloud & DevOps Trainer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -19,7 +19,7 @@
     html { scroll-behavior: smooth; }
     body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
 
-    /* ── NAV ── */
+    /* NAV */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       display: flex; align-items: center; justify-content: space-between;
@@ -28,144 +28,103 @@
       border-bottom: 1px solid var(--border);
     }
     .nav-logo { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; font-weight: 500; color: var(--accent); }
-    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links { display: flex; gap: 1.6rem; list-style: none; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-    .nav-cta { background: var(--accent); color: #0a0f1e; padding: 0.45rem 1.2rem; border-radius: 6px; font-size: 0.875rem; font-weight: 700; text-decoration: none; transition: opacity 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta { background: var(--accent); color: #0a0f1e; padding: 0.45rem 1.2rem; border-radius: 6px; font-size: 0.875rem; font-weight: 700; text-decoration: none; }
     .nav-cta:hover { opacity: 0.85; }
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
-    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; }
 
-    /* ── HERO ── */
+    /* HERO */
     #hero {
       min-height: 100vh; display: flex; align-items: center; justify-content: center;
       text-align: center; padding: 7rem 2rem 5rem; position: relative; overflow: hidden;
     }
     .hero-bg {
       position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(56,189,248,0.10) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 40% at 85% 85%, rgba(99,102,241,0.08) 0%, transparent 60%);
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(56,189,248,0.10) 0%, transparent 70%),
+                  radial-gradient(ellipse 50% 40% at 85% 85%, rgba(99,102,241,0.08) 0%, transparent 60%);
     }
     .hero-grid {
       position: absolute; inset: 0; pointer-events: none;
-      background-image:
-        linear-gradient(rgba(56,189,248,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56,189,248,0.04) 1px, transparent 1px);
+      background-image: linear-gradient(rgba(56,189,248,0.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(56,189,248,0.04) 1px, transparent 1px);
       background-size: 40px 40px;
     }
-    .hero-content { position: relative; max-width: 760px; }
+    .hero-content { position: relative; max-width: 800px; }
     .hero-badge {
       display: inline-flex; align-items: center; gap: 0.5rem;
       background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.25);
       color: var(--accent); padding: 0.35rem 1.1rem; border-radius: 999px;
-      font-size: 0.8rem; font-weight: 500; margin-bottom: 1.8rem; letter-spacing: 0.02em;
+      font-size: 0.8rem; font-weight: 500; margin-bottom: 1.8rem;
     }
     .hero-badge .dot { width: 7px; height: 7px; background: var(--accent3); border-radius: 50%; animation: blink 2s infinite; }
     @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.5)} }
+    .hero-intro { font-size: 1.1rem; color: var(--muted); margin-bottom: 0.4rem; }
     h1 { font-size: clamp(2.4rem, 5.5vw, 3.8rem); font-weight: 800; line-height: 1.08; margin-bottom: 0.6rem; letter-spacing: -0.02em; }
-    .hero-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(0.95rem, 2vw, 1.15rem); color: var(--accent); margin-bottom: 1.2rem;
-    }
-    .hero-desc { font-size: 1.05rem; color: var(--muted); max-width: 580px; margin: 0 auto 2.2rem; }
+    .hero-title { font-family: 'JetBrains Mono', monospace; font-size: clamp(0.95rem, 2vw, 1.15rem); color: var(--accent); margin-bottom: 1.2rem; }
+    .hero-desc { font-size: 1.05rem; color: var(--muted); max-width: 620px; margin: 0 auto 2.2rem; line-height: 1.7; }
     .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-    .btn-primary {
-      background: var(--accent); color: #0a0f1e; padding: 0.8rem 2rem;
-      border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.95rem;
-      box-shadow: 0 4px 22px rgba(56,189,248,0.35); transition: transform 0.2s, box-shadow 0.2s;
-    }
+    .btn-primary { background: var(--accent); color: #0a0f1e; padding: 0.8rem 2rem; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.95rem; box-shadow: 0 4px 22px rgba(56,189,248,0.35); transition: transform 0.2s, box-shadow 0.2s; }
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(56,189,248,0.5); }
-    .btn-outline {
-      border: 1px solid var(--border); color: var(--text); padding: 0.8rem 2rem;
-      border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 0.95rem;
-      transition: border-color 0.2s, color 0.2s;
-    }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); padding: 0.8rem 2rem; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 0.95rem; transition: border-color 0.2s, color 0.2s; }
     .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
     .hero-socials { display: flex; gap: 0.9rem; justify-content: center; margin-top: 2rem; }
-    .hero-socials a {
-      width: 42px; height: 42px; border-radius: 9px;
-      background: var(--card); border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--muted); text-decoration: none; font-size: 1.05rem;
-      transition: color 0.2s, border-color 0.2s, transform 0.2s;
-    }
+    .hero-socials a { width: 42px; height: 42px; border-radius: 9px; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--muted); text-decoration: none; font-size: 1.05rem; transition: color 0.2s, border-color 0.2s, transform 0.2s; }
     .hero-socials a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
 
-    /* ── STATS ── */
-    #stats {
-      background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      padding: 3.5rem 2rem;
-    }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2rem; text-align: center; max-width: 1100px; margin: 0 auto; }
-    .stat-num {
-      font-size: 2.8rem; font-weight: 800;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-      display: block;
-    }
-    .stat-label { color: var(--muted); font-size: 0.82rem; margin-top: 0.3rem; }
-
-    /* ── SHARED SECTION ── */
+    /* SHARED */
     section { padding: 5rem 2rem; }
     .container { max-width: 1100px; margin: 0 auto; }
-    .section-label {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 500;
-      color: var(--accent); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.5rem;
-    }
-    .section-title { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; margin-bottom: 1rem; letter-spacing: -0.01em; }
-    .section-desc { color: var(--muted); max-width: 560px; font-size: 0.95rem; margin-bottom: 3rem; line-height: 1.7; }
+    .section-label { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 500; color: var(--accent); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .section-title { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; margin-bottom: 1rem; }
+    .section-desc { color: var(--muted); max-width: 600px; font-size: 0.95rem; margin-bottom: 3rem; line-height: 1.75; }
     .divider { width: 48px; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; margin-bottom: 1rem; }
 
-    /* ── ABOUT ── */
-    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3.5rem; align-items: start; }
+    /* ABOUT */
+    #about { background: var(--bg2); }
+    .about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3.5rem; align-items: start; }
     .about-text p { color: var(--muted); line-height: 1.85; margin-bottom: 1rem; font-size: 0.97rem; }
-    .cert-label { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; }
-    .cert-badge {
-      display: flex; align-items: center; gap: 0.8rem;
-      background: var(--card); border: 1px solid var(--border);
-      padding: 0.9rem 1.1rem; border-radius: 10px; margin-bottom: 0.75rem;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .cert-badge:hover { border-color: var(--accent); transform: translateX(4px); }
-    .cert-icon { font-size: 1.5rem; min-width: 28px; }
-    .cert-name { font-size: 0.875rem; font-weight: 600; }
-    .cert-issuer { font-size: 0.75rem; color: var(--muted); margin-top: 0.1rem; }
+    .about-text strong { color: var(--text); }
+    .what-i-do { margin-top: 1.5rem; }
+    .what-i-do h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.9rem; color: var(--accent); }
+    .what-i-do ul { list-style: none; }
+    .what-i-do ul li { font-size: 0.875rem; color: var(--muted); padding-left: 1.1rem; position: relative; margin-bottom: 0.5rem; line-height: 1.6; }
+    .what-i-do ul li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
+    .also-working { margin-top: 1.5rem; }
+    .also-working h3 { font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .also-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .also-tag { background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.2); color: #a5b4fc; padding: 0.3rem 0.75rem; border-radius: 6px; font-size: 0.8rem; font-weight: 500; }
+    .about-right {}
+    .about-highlight { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; margin-bottom: 1rem; }
+    .about-highlight h4 { font-size: 0.75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.6rem; font-family: 'JetBrains Mono', monospace; }
+    .about-highlight p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
 
-    /* ── EXPERTISE ── */
-    #expertise { background: var(--bg2); }
+    /* EXPERTISE */
+    #expertise { }
     .expertise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
-    .expertise-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.6rem;
-      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
-    }
+    .expertise-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.6rem; transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s; }
     .expertise-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 10px 32px rgba(56,189,248,0.1); }
-    .exp-icon {
-      width: 50px; height: 50px; border-radius: 11px;
-      background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.2);
-      display: flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 1rem;
-    }
+    .exp-icon { width: 50px; height: 50px; border-radius: 11px; background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 1rem; }
     .exp-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.45rem; }
     .exp-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
 
-    /* ── SKILLS ── */
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    /* SKILLS */
+    #skills { background: var(--bg2); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
     .skill-category { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; }
     .skill-cat-title { font-size: 0.78rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; font-family: 'JetBrains Mono', monospace; }
     .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .skill-tag {
-      background: rgba(56,189,248,0.07); border: 1px solid rgba(56,189,248,0.14);
-      color: var(--text); padding: 0.28rem 0.65rem; border-radius: 5px; font-size: 0.8rem; font-weight: 500;
-      transition: background 0.2s, border-color 0.2s;
-    }
-    .skill-tag:hover { background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.3); }
+    .skill-tag { background: rgba(56,189,248,0.07); border: 1px solid rgba(56,189,248,0.14); color: var(--text); padding: 0.28rem 0.65rem; border-radius: 5px; font-size: 0.8rem; font-weight: 500; transition: background 0.2s; }
+    .skill-tag:hover { background: rgba(56,189,248,0.14); }
 
-    /* ── EXPERIENCE ── */
-    #experience { background: var(--bg2); }
+    /* EXPERIENCE */
+    #experience { }
     .timeline { position: relative; padding-left: 2rem; }
     .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent); border-radius: 2px; }
     .timeline-item { position: relative; margin-bottom: 2.5rem; }
-    .timeline-dot { position: absolute; left: -2.4rem; top: 0.4rem; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg2); box-shadow: 0 0 12px rgba(56,189,248,0.6); }
+    .timeline-dot { position: absolute; left: -2.4rem; top: 0.4rem; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); box-shadow: 0 0 12px rgba(56,189,248,0.6); }
     .timeline-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.6rem; transition: border-color 0.2s; }
     .timeline-card:hover { border-color: rgba(56,189,248,0.4); }
     .tl-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
@@ -176,82 +135,121 @@
     .tl-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 0.75rem; top: 0.15rem; }
     .tl-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.1rem; }
     .tl-tag { background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.22); color: #a5b4fc; font-size: 0.72rem; padding: 0.2rem 0.6rem; border-radius: 4px; }
+    .tl-more { background: none; border: none; color: var(--accent); font-size: 0.8rem; cursor: pointer; padding: 0.3rem 0; font-family: 'Inter', sans-serif; }
+    .tl-extra { display: none; }
+    .tl-extra.open { display: block; }
 
-    /* ── STRENGTHS ── */
-    #strengths { }
-    .strengths-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 1rem; }
-    .strength-item {
-      display: flex; align-items: center; gap: 0.8rem;
-      background: var(--card); border: 1px solid var(--border);
-      padding: 1rem 1.2rem; border-radius: 10px; font-size: 0.875rem; font-weight: 500;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .strength-item:hover { border-color: var(--accent3); transform: translateY(-2px); }
-    .strength-item i { color: var(--accent3); font-size: 1rem; min-width: 18px; }
+    /* ACHIEVEMENTS */
+    #achievements { background: var(--bg2); }
+    .achieve-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
+    .achieve-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; transition: border-color 0.2s, transform 0.2s; }
+    .achieve-card:hover { border-color: var(--accent3); transform: translateY(-3px); }
+    .achieve-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+    .achieve-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .achieve-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
 
-    /* ── FAQ ── */
+    /* VIDEOS */
+    #videos { }
+    .videos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .video-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+    .video-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .video-thumb { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
+    .video-thumb iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    .video-info { padding: 1rem 1.2rem; }
+    .video-tag { font-size: 0.72rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.4rem; font-family: 'JetBrains Mono', monospace; }
+    .video-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .video-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+    .videos-more { text-align: center; margin-top: 2rem; }
+
+    /* FAQ */
     #faq { background: var(--bg2); }
     .faq-list { max-width: 780px; }
     .faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 0.75rem; overflow: hidden; }
-    .faq-q {
-      width: 100%; background: var(--card); border: none; color: var(--text);
-      font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 600;
-      padding: 1.1rem 1.3rem; text-align: left; cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center; transition: background 0.2s;
-    }
+    .faq-q { width: 100%; background: var(--card); border: none; color: var(--text); font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 600; padding: 1.1rem 1.3rem; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s; }
     .faq-q:hover { background: var(--card2); }
-    .faq-icon { font-size: 1.1rem; color: var(--accent); transition: transform 0.3s; line-height: 1; }
+    .faq-icon { font-size: 1.1rem; color: var(--accent); transition: transform 0.3s; }
     .faq-q.open .faq-icon { transform: rotate(45deg); }
-    .faq-a {
-      max-height: 0; overflow: hidden;
-      transition: max-height 0.35s ease, padding 0.3s;
-      padding: 0 1.3rem; background: var(--card); color: var(--muted); font-size: 0.875rem; line-height: 1.75;
-    }
-    .faq-a.open { max-height: 300px; padding: 0.8rem 1.3rem 1.2rem; }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.3s; padding: 0 1.3rem; background: var(--card); color: var(--muted); font-size: 0.875rem; line-height: 1.75; }
+    .faq-a.open { max-height: 400px; padding: 0.8rem 1.3rem 1.2rem; }
 
-    /* ── CONTACT ── */
-    #contact { text-align: center; background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(56,189,248,0.07) 0%, transparent 70%); }
-    .contact-cards { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2.5rem; }
-    .contact-card {
-      display: flex; align-items: center; gap: 0.75rem;
-      background: var(--card); border: 1px solid var(--border);
-      padding: 1rem 1.6rem; border-radius: 10px; text-decoration: none; color: var(--text);
-      font-size: 0.9rem; font-weight: 500; transition: border-color 0.2s, color 0.2s, transform 0.2s;
-    }
-    .contact-card:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-    .contact-card i { font-size: 1.1rem; color: var(--accent); }
-    .cta-banner {
-      background: linear-gradient(135deg, rgba(56,189,248,0.08), rgba(99,102,241,0.08));
-      border: 1px solid rgba(56,189,248,0.2); border-radius: 16px;
-      padding: 2.8rem 2rem; text-align: center; margin-top: 3rem;
-    }
-    .cta-banner h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; }
-    .cta-banner p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    /* AVAILABILITY */
+    #availability { }
+    .avail-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .avail-info p { color: var(--muted); font-size: 0.9rem; line-height: 1.75; margin-bottom: 1rem; }
+    .avail-info strong { color: var(--text); }
+    .tz-note { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.2rem; font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .tz-note i { color: var(--accent); margin-right: 0.4rem; }
+    .calendar { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .cal-header { background: var(--card2); padding: 1rem 1.2rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+    .cal-header h3 { font-size: 0.9rem; font-weight: 600; }
+    .cal-nav { display: flex; gap: 0.5rem; }
+    .cal-nav button { background: none; border: 1px solid var(--border); color: var(--muted); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+    .cal-nav button:hover { border-color: var(--accent); color: var(--accent); }
+    .cal-days-header { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; padding: 0.75rem 0.5rem 0.3rem; }
+    .cal-days-header span { font-size: 0.72rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); padding: 0.3rem 0.5rem 0.75rem; gap: 2px; }
+    .cal-day { text-align: center; padding: 0.5rem 0.3rem; font-size: 0.8rem; border-radius: 6px; cursor: pointer; transition: background 0.2s, color 0.2s; color: var(--muted); }
+    .cal-day.empty { cursor: default; }
+    .cal-day.today { background: rgba(56,189,248,0.15); color: var(--accent); font-weight: 700; }
+    .cal-day.available:hover { background: rgba(16,185,129,0.15); color: var(--accent3); }
+    .cal-day.busy { color: #374151; cursor: default; text-decoration: line-through; }
+    .cal-day.selected { background: var(--accent3); color: #0a0f1e; font-weight: 700; }
 
-    /* ── FOOTER ── */
+    /* BOOKING FORM */
+    .booking-form { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.6rem; }
+    .booking-form h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .booking-form p { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+    .form-group label { font-size: 0.78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .form-group input, .form-group select, .form-group textarea {
+      background: var(--bg2); border: 1px solid var(--border); color: var(--text);
+      padding: 0.6rem 0.8rem; border-radius: 7px; font-size: 0.875rem; font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s; outline: none; width: 100%;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-group select option { background: var(--bg2); }
+    .selected-time { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.2); border-radius: 7px; padding: 0.6rem 0.9rem; font-size: 0.85rem; color: var(--accent3); margin-bottom: 0.75rem; }
+    .btn-book { width: 100%; background: var(--accent); color: #0a0f1e; border: none; padding: 0.8rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer; font-family: 'Inter', sans-serif; transition: opacity 0.2s; }
+    .btn-book:hover { opacity: 0.85; }
+    .form-note { font-size: 0.75rem; color: var(--muted); margin-top: 0.6rem; text-align: center; }
+
+    /* CONTACT */
+    #contact { background: var(--bg2); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .contact-info p { color: var(--muted); font-size: 0.9rem; line-height: 1.75; margin-bottom: 1.5rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+    .contact-link { display: flex; align-items: center; gap: 0.75rem; color: var(--text); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+    .contact-link i { width: 36px; height: 36px; background: var(--card2); border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 0.95rem; }
+    .contact-link:hover { color: var(--accent); }
+    .contact-form { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem; }
+    .contact-form h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .contact-form p { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.2rem; }
+    .mb75 { margin-bottom: 0.75rem; }
+    .btn-send { width: 100%; background: var(--accent); color: #0a0f1e; border: none; padding: 0.8rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer; font-family: 'Inter', sans-serif; transition: opacity 0.2s; margin-top: 0.3rem; }
+    .btn-send:hover { opacity: 0.85; }
+
+    /* FOOTER */
     footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.8rem; }
 
-    /* ── SCROLL TOP ── */
-    #scrollTop {
-      position: fixed; bottom: 2rem; right: 2rem; width: 42px; height: 42px; border-radius: 10px;
-      background: var(--accent); color: #0a0f1e; border: none; cursor: pointer; font-size: 1rem;
-      display: none; align-items: center; justify-content: center;
-      box-shadow: 0 4px 18px rgba(56,189,248,0.4); transition: transform 0.2s; z-index: 50;
-    }
+    /* SCROLL TOP */
+    #scrollTop { position: fixed; bottom: 2rem; right: 2rem; width: 42px; height: 42px; border-radius: 10px; background: var(--accent); color: #0a0f1e; border: none; cursor: pointer; font-size: 1rem; display: none; align-items: center; justify-content: center; box-shadow: 0 4px 18px rgba(56,189,248,0.4); transition: transform 0.2s; z-index: 50; }
     #scrollTop:hover { transform: translateY(-3px); }
 
-    /* ── RESPONSIVE ── */
+    /* SUCCESS MESSAGE */
+    .success-msg { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); color: var(--accent3); padding: 0.8rem 1rem; border-radius: 8px; font-size: 0.875rem; margin-top: 0.75rem; display: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .about-grid, .avail-wrapper, .contact-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 768px) {
       .nav-links, .nav-cta { display: none; }
       .hamburger { display: flex; }
-      .nav-links.open {
-        display: flex; flex-direction: column; position: absolute;
-        top: 100%; left: 0; right: 0;
-        background: var(--bg2); padding: 1.5rem 2rem;
-        border-bottom: 1px solid var(--border); gap: 1rem;
-      }
-      .about-grid { grid-template-columns: 1fr; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg2); padding: 1.5rem 2rem; border-bottom: 1px solid var(--border); gap: 1rem; }
       .tl-header { flex-direction: column; gap: 0.3rem; }
+      .form-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -265,10 +263,12 @@
     <li><a href="#expertise">Expertise</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#experience">Experience</a></li>
-    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#availability">Availability</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <a href="mailto:dasariganesh733@gmail.com" class="nav-cta">Hire Me</a>
+  <a href="#availability" class="nav-cta">Book a Session</a>
   <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
     <span></span><span></span><span></span>
   </div>
@@ -279,46 +279,22 @@
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
   <div class="hero-content">
-    <div class="hero-badge"><span class="dot"></span> Open to Opportunities</div>
+    <div class="hero-badge"><span class="dot"></span> Available for Training &amp; Consulting</div>
+    <div class="hero-intro">Hi, I'm</div>
     <h1>Dasari Ganesh</h1>
-    <div class="hero-title">Senior Platform Engineer</div>
+    <div class="hero-title">Senior Platform Engineer — Cloud &amp; DevOps</div>
     <p class="hero-desc">
-      6+ years building cloud infrastructure that never sleeps — AWS, Kubernetes, Terraform &amp; GitOps at enterprise scale.
+      AWS · Kubernetes · Terraform · CI/CD · GitOps<br/>
+      Trainer, mentor and hands-on cloud platform engineer helping teams master modern DevOps practices and enterprise cloud architecture.
     </p>
     <div class="hero-actions">
-      <a href="#experience" class="btn-primary">View Experience</a>
-      <a href="#contact" class="btn-outline">Get In Touch</a>
+      <a href="#availability" class="btn-primary">Book a Session</a>
+      <a href="#contact" class="btn-outline">Contact Me</a>
     </div>
     <div class="hero-socials">
       <a href="https://www.linkedin.com/in/dasari-ganesh-8b9608225" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
       <a href="mailto:dasariganesh733@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
       <a href="tel:+917013245325" title="Phone"><i class="fas fa-phone"></i></a>
-    </div>
-  </div>
-</section>
-
-<!-- STATS -->
-<section id="stats">
-  <div class="stats-grid">
-    <div>
-      <span class="stat-num" data-target="6" data-suffix="+">0</span>
-      <div class="stat-label">Years of Experience</div>
-    </div>
-    <div>
-      <span class="stat-num" data-target="3">0</span>
-      <div class="stat-label">Companies Served</div>
-    </div>
-    <div>
-      <span class="stat-num" data-target="3">0</span>
-      <div class="stat-label">Cloud Certifications</div>
-    </div>
-    <div>
-      <span class="stat-num" data-target="20" data-suffix="+">0</span>
-      <div class="stat-label">AWS Services Mastered</div>
-    </div>
-    <div>
-      <span class="stat-num" data-target="1">0</span>
-      <div class="stat-label">International Onsite (Oman)</div>
     </div>
   </div>
 </section>
@@ -330,43 +306,56 @@
       <div class="about-text">
         <div class="section-label">About Me</div>
         <div class="divider"></div>
-        <h2 class="section-title">Cloud Engineer.<br>Platform Builder.<br>Problem Solver.</h2>
+        <h2 class="section-title">Engineering cloud platforms that never sleep</h2>
         <p>
-          I'm a Senior Platform Engineer with 6+ years of hands-on experience in AWS cloud engineering,
-          Kubernetes orchestration, CI/CD automation, and enterprise-grade infrastructure management.
+          <strong>Senior Platform Engineer | AWS Specialist</strong> with deep hands-on expertise in Kubernetes, Terraform, CI/CD automation, and enterprise cloud architecture.
         </p>
         <p>
-          I've delivered production-ready solutions across Dev, Stage, and Production environments — including
-          international onsite engagements. I build secure, scalable, and highly available cloud architectures
-          using modern DevOps practices, Infrastructure as Code, and GitOps methodologies.
+          I work with teams and individuals to design, build, and operate production-grade cloud infrastructure — and I teach everything I know. From zero to production-ready EKS clusters, from raw AWS accounts to fully automated GitOps pipelines, I bring clarity to complex cloud concepts.
         </p>
         <p>
-          From architecting multi-account AWS environments to managing EKS clusters and designing
-          zero-downtime CI/CD pipelines, I bring full end-to-end ownership to every platform challenge.
+          I've delivered platform engineering across multiple enterprises and international onsite engagements, working with cross-functional and global teams on mission-critical infrastructure.
         </p>
+        <div class="what-i-do">
+          <h3>What I Teach &amp; Do</h3>
+          <ul>
+            <li>AWS cloud architecture — VPC, EKS, Lambda, RDS, IAM, Control Tower and 20+ services</li>
+            <li>Kubernetes orchestration — EKS, Helm, ArgoCD GitOps, Red Hat OpenShift</li>
+            <li>Infrastructure as Code — Terraform and Ansible from scratch to production</li>
+            <li>CI/CD pipelines — Jenkins, GitHub Actions, Argo CD with security and quality gates</li>
+            <li>Monitoring &amp; Observability — Prometheus, Grafana, ELK Stack, CloudWatch</li>
+            <li>Cloud security — IAM, WAF, Secrets Manager, KMS, Prisma Cloud, Cortex</li>
+            <li>Scripting — Python, Bash, PowerShell for cloud automation</li>
+          </ul>
+        </div>
+        <div class="also-working">
+          <h3>Also Working With</h3>
+          <div class="also-tags">
+            <span class="also-tag">Red Hat OpenShift</span>
+            <span class="also-tag">Amazon Q Developer</span>
+            <span class="also-tag">Azure (AZ-900)</span>
+            <span class="also-tag">ServiceNow</span>
+            <span class="also-tag">RabbitMQ</span>
+            <span class="also-tag">Keycloak</span>
+          </div>
+        </div>
       </div>
-      <div>
-        <div class="cert-label">Certifications</div>
-        <div class="cert-badge">
-          <div class="cert-icon">☁️</div>
-          <div>
-            <div class="cert-name">AWS Solutions Architect – Associate</div>
-            <div class="cert-issuer">Amazon Web Services</div>
-          </div>
+      <div class="about-right">
+        <div class="about-highlight">
+          <h4>🎓 Trainer &amp; Mentor</h4>
+          <p>I train engineers, freshers, and teams on AWS, DevOps, and Kubernetes — practical, hands-on, production-focused learning that gets results.</p>
         </div>
-        <div class="cert-badge">
-          <div class="cert-icon">🏗️</div>
-          <div>
-            <div class="cert-name">Well Architected Proficient – Associate</div>
-            <div class="cert-issuer">Amazon Web Services</div>
-          </div>
+        <div class="about-highlight">
+          <h4>🌍 International Experience</h4>
+          <p>Delivered onsite DevOps engineering in Oman, collaborating with cross-functional international teams on mission-critical cloud infrastructure.</p>
         </div>
-        <div class="cert-badge">
-          <div class="cert-icon">🔵</div>
-          <div>
-            <div class="cert-name">Microsoft Azure Fundamentals AZ-900</div>
-            <div class="cert-issuer">Microsoft</div>
-          </div>
+        <div class="about-highlight">
+          <h4>☁️ AWS Certified</h4>
+          <p>AWS Solutions Architect – Associate, AWS Well Architected Proficient, and Microsoft Azure Fundamentals AZ-900.</p>
+        </div>
+        <div class="about-highlight">
+          <h4>🔐 Security-First</h4>
+          <p>Every architecture I design and teach puts security at the core — from IAM least privilege to WAF, KMS, and vulnerability scanning pipelines.</p>
         </div>
       </div>
     </div>
@@ -379,37 +368,52 @@
     <div class="section-label">What I Do</div>
     <div class="divider"></div>
     <h2 class="section-title">Core Expertise</h2>
-    <p class="section-desc">End-to-end cloud platform engineering — from infrastructure design to production operations.</p>
+    <p class="section-desc">From multi-cloud architecture to GitOps pipelines — I build, operate, and teach enterprise-grade cloud platforms.</p>
     <div class="expertise-grid">
       <div class="expertise-card">
         <div class="exp-icon">☁️</div>
         <div class="exp-title">AWS Cloud Architecture</div>
-        <div class="exp-desc">Multi-account AWS environments with VPC, Transit Gateway, Route 53, WAF, CloudFront, IAM, and AWS Control Tower. Secure, scalable, production-grade.</div>
+        <div class="exp-desc">Multi-account AWS environments with VPC, Transit Gateway, Route 53, WAF, CloudFront, IAM, Control Tower, and 20+ AWS services. Production-grade, secure, scalable.</div>
       </div>
       <div class="expertise-card">
         <div class="exp-icon">⚙️</div>
         <div class="exp-title">Kubernetes &amp; Containers</div>
-        <div class="exp-desc">EKS cluster management, Helm deployments, ArgoCD GitOps workflows, Red Hat OpenShift, and Docker containerization at enterprise scale.</div>
+        <div class="exp-desc">EKS cluster management, Helm deployments, ArgoCD GitOps workflows, Red Hat OpenShift, Docker, ECR, and ECS — at enterprise scale.</div>
       </div>
       <div class="expertise-card">
         <div class="exp-icon">🔄</div>
-        <div class="exp-title">CI/CD &amp; Automation</div>
-        <div class="exp-desc">End-to-end pipelines with Jenkins, GitHub Actions, Argo CD — integrated with SonarQube, Nexus, Fortify, and Prisma Cloud for quality and security gates.</div>
+        <div class="exp-title">CI/CD &amp; GitOps</div>
+        <div class="exp-desc">End-to-end pipelines with Jenkins, GitHub Actions, and Argo CD. Integrated with SonarQube, Nexus, Fortify, and Prisma Cloud for quality and security gates.</div>
       </div>
       <div class="expertise-card">
         <div class="exp-icon">🏗️</div>
         <div class="exp-title">Infrastructure as Code</div>
-        <div class="exp-desc">Terraform and Ansible for consistent, repeatable, version-controlled infrastructure provisioning across all environments and accounts.</div>
+        <div class="exp-desc">Terraform and Ansible for consistent, repeatable, version-controlled provisioning. I teach IaC from first principles to advanced multi-environment pipelines.</div>
       </div>
       <div class="expertise-card">
         <div class="exp-icon">📊</div>
         <div class="exp-title">Monitoring &amp; Observability</div>
-        <div class="exp-desc">Full-stack observability with AWS CloudWatch, Prometheus, Grafana, and ELK Stack. Proactive incident detection and rapid production resolution.</div>
+        <div class="exp-desc">Full-stack observability with AWS CloudWatch, Prometheus, Grafana, and ELK Stack. Proactive alerting, dashboards, and incident response playbooks.</div>
       </div>
       <div class="expertise-card">
         <div class="exp-icon">🔐</div>
-        <div class="exp-title">Security &amp; Compliance</div>
+        <div class="exp-title">Cloud Security</div>
         <div class="exp-desc">IAM policies, Secrets Manager, WAF, Network Firewall, KMS, certificate management, and vulnerability scanning with Prisma Cloud and Cortex.</div>
+      </div>
+      <div class="expertise-card">
+        <div class="exp-icon">🎓</div>
+        <div class="exp-title">Training &amp; Mentoring</div>
+        <div class="exp-desc">Hands-on training for freshers, mid-level engineers, and teams on AWS, DevOps, Kubernetes, and Terraform — practical labs, real-world scenarios, job-ready skills.</div>
+      </div>
+      <div class="expertise-card">
+        <div class="exp-icon">🚀</div>
+        <div class="exp-title">Platform Migration</div>
+        <div class="exp-desc">Legacy modernization to cloud-native architectures, on-prem to AWS migrations, application containerization, and zero-downtime deployment strategies.</div>
+      </div>
+      <div class="expertise-card">
+        <div class="exp-icon">🤖</div>
+        <div class="exp-title">Automation &amp; Scripting</div>
+        <div class="exp-desc">Python, Bash, PowerShell automation for cloud operations. AWS Systems Manager, Lambda-based automation, and event-driven infrastructure management.</div>
       </div>
     </div>
   </div>
@@ -421,16 +425,18 @@
     <div class="section-label">Tech Stack</div>
     <div class="divider"></div>
     <h2 class="section-title">Toolbox</h2>
-    <p class="section-desc">Technologies I work with daily across cloud, infrastructure, and platform engineering.</p>
+    <p class="section-desc">Technologies I work with and teach across cloud, infrastructure, containers, and platform engineering.</p>
     <div class="skills-grid">
       <div class="skill-category">
-        <div class="skill-cat-title">☁️ Cloud Platform</div>
+        <div class="skill-cat-title">☁️ AWS Services</div>
         <div class="skill-tags">
           <span class="skill-tag">EC2</span><span class="skill-tag">S3</span><span class="skill-tag">RDS</span>
           <span class="skill-tag">Lambda</span><span class="skill-tag">DynamoDB</span><span class="skill-tag">Glue</span>
           <span class="skill-tag">Cognito</span><span class="skill-tag">EventBridge</span><span class="skill-tag">Athena</span>
           <span class="skill-tag">CloudWatch</span><span class="skill-tag">CloudTrail</span><span class="skill-tag">AppConfig</span>
           <span class="skill-tag">OpenSearch</span><span class="skill-tag">SQS</span><span class="skill-tag">SNS</span>
+          <span class="skill-tag">SES</span><span class="skill-tag">Systems Manager</span><span class="skill-tag">AWS Backup</span>
+          <span class="skill-tag">ElastiCache</span><span class="skill-tag">EFS</span><span class="skill-tag">LightSail</span>
         </div>
       </div>
       <div class="skill-category">
@@ -438,17 +444,17 @@
         <div class="skill-tags">
           <span class="skill-tag">VPC</span><span class="skill-tag">Transit Gateway</span><span class="skill-tag">Route 53</span>
           <span class="skill-tag">WAF</span><span class="skill-tag">API Gateway</span><span class="skill-tag">CloudFront</span>
-          <span class="skill-tag">VPN</span><span class="skill-tag">Site-to-Site</span><span class="skill-tag">ACM</span>
+          <span class="skill-tag">Site-to-Site VPN</span><span class="skill-tag">Client VPN</span><span class="skill-tag">ACM</span>
           <span class="skill-tag">KMS</span><span class="skill-tag">IAM</span><span class="skill-tag">Control Tower</span>
-          <span class="skill-tag">Secrets Manager</span>
+          <span class="skill-tag">Secrets Manager</span><span class="skill-tag">Network Firewall</span><span class="skill-tag">RBAC</span>
         </div>
       </div>
       <div class="skill-category">
         <div class="skill-cat-title">🐳 Containers &amp; Orchestration</div>
         <div class="skill-tags">
-          <span class="skill-tag">Kubernetes</span><span class="skill-tag">EKS</span><span class="skill-tag">Docker</span>
-          <span class="skill-tag">Helm Charts</span><span class="skill-tag">ArgoCD</span><span class="skill-tag">OpenShift</span>
-          <span class="skill-tag">ECR</span><span class="skill-tag">ECS</span>
+          <span class="skill-tag">Kubernetes</span><span class="skill-tag">Amazon EKS</span><span class="skill-tag">Docker</span>
+          <span class="skill-tag">Helm Charts</span><span class="skill-tag">ArgoCD</span><span class="skill-tag">Red Hat OpenShift</span>
+          <span class="skill-tag">ECR</span><span class="skill-tag">ECS</span><span class="skill-tag">Jib</span>
         </div>
       </div>
       <div class="skill-category">
@@ -457,23 +463,25 @@
           <span class="skill-tag">Jenkins</span><span class="skill-tag">GitHub Actions</span><span class="skill-tag">Argo CD</span>
           <span class="skill-tag">Terraform</span><span class="skill-tag">Ansible</span><span class="skill-tag">Maven</span>
           <span class="skill-tag">SonarQube</span><span class="skill-tag">Nexus</span><span class="skill-tag">Fortify</span>
-          <span class="skill-tag">Prisma Cloud</span>
+          <span class="skill-tag">Prisma Cloud</span><span class="skill-tag">Cortex</span>
         </div>
       </div>
       <div class="skill-category">
         <div class="skill-cat-title">📊 Monitoring &amp; Databases</div>
         <div class="skill-tags">
           <span class="skill-tag">Prometheus</span><span class="skill-tag">Grafana</span><span class="skill-tag">ELK Stack</span>
-          <span class="skill-tag">CloudWatch</span><span class="skill-tag">MySQL</span><span class="skill-tag">PostgreSQL</span>
-          <span class="skill-tag">MongoDB</span><span class="skill-tag">MariaDB</span><span class="skill-tag">RabbitMQ</span>
+          <span class="skill-tag">CloudWatch Dashboards</span><span class="skill-tag">MySQL</span><span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">MongoDB</span><span class="skill-tag">MariaDB</span><span class="skill-tag">DynamoDB</span>
+          <span class="skill-tag">RabbitMQ</span><span class="skill-tag">AWS SQS</span>
         </div>
       </div>
       <div class="skill-category">
-        <div class="skill-cat-title">💻 Scripting &amp; OS</div>
+        <div class="skill-cat-title">💻 Scripting, OS &amp; Tools</div>
         <div class="skill-tags">
           <span class="skill-tag">Python</span><span class="skill-tag">Bash</span><span class="skill-tag">PowerShell</span>
           <span class="skill-tag">YAML</span><span class="skill-tag">Linux RHEL</span><span class="skill-tag">Ubuntu</span>
-          <span class="skill-tag">JIRA</span><span class="skill-tag">Confluence</span><span class="skill-tag">ServiceNow</span>
+          <span class="skill-tag">Windows Server</span><span class="skill-tag">JIRA</span><span class="skill-tag">Confluence</span>
+          <span class="skill-tag">ServiceNow</span><span class="skill-tag">Amazon Q Developer</span>
         </div>
       </div>
     </div>
@@ -485,8 +493,8 @@
   <div class="container">
     <div class="section-label">Career</div>
     <div class="divider"></div>
-    <h2 class="section-title">Work Experience</h2>
-    <p class="section-desc">6+ years delivering cloud platform engineering across enterprises and international engagements.</p>
+    <h2 class="section-title">Professional Experience</h2>
+    <p class="section-desc">6+ years of delivering cloud platform engineering across enterprises and international engagements.</p>
     <div class="timeline">
 
       <div class="timeline-item">
@@ -499,18 +507,16 @@
           <ul class="tl-bullets">
             <li>Architect and manage AWS cloud infrastructure across EC2, S3, RDS, Lambda, DynamoDB, Glue, Cognito, EventBridge, Athena, OpenSearch, and more.</li>
             <li>Design advanced AWS networking: VPC architecture, subnets, Transit Gateway, Route 53, WAF, API Gateway, and CloudFront distributions.</li>
-            <li>Manage identity and access across enterprise environments using IAM, AWS Control Tower, and Secrets Manager.</li>
             <li>Set up and manage EKS clusters with Kubernetes workloads using Helm Charts and ArgoCD (GitOps) for continuous delivery.</li>
             <li>Operate Red Hat OpenShift for enterprise container orchestration and production application deployments.</li>
             <li>Automate infrastructure provisioning using Terraform for consistent, version-controlled environment builds.</li>
             <li>Build and maintain CI/CD pipelines using Jenkins and GitHub Actions for fully automated build, test, and deploy.</li>
-            <li>Monitor platform health using AWS CloudWatch, Prometheus, and ELK Stack; resolve critical production incidents.</li>
-            <li>Provided onsite DevOps support in Oman, collaborating with cross-functional international teams on mission-critical infrastructure.</li>
+            <li>Provided onsite DevOps support in Oman, collaborating with cross-functional international teams.</li>
+            <li>Leverage Amazon Q Developer and automation tooling to improve developer productivity.</li>
           </ul>
           <div class="tl-tags">
             <span class="tl-tag">AWS</span><span class="tl-tag">EKS</span><span class="tl-tag">Terraform</span>
-            <span class="tl-tag">ArgoCD</span><span class="tl-tag">OpenShift</span><span class="tl-tag">Jenkins</span>
-            <span class="tl-tag">Onsite – Oman</span>
+            <span class="tl-tag">ArgoCD</span><span class="tl-tag">OpenShift</span><span class="tl-tag">Jenkins</span><span class="tl-tag">Oman Onsite</span>
           </div>
         </div>
       </div>
@@ -525,16 +531,14 @@
           <ul class="tl-bullets">
             <li>Managed Agile workflows and end-to-end CI/CD pipelines using GitHub Actions, Jenkins, and Argo CD.</li>
             <li>Provisioned and managed containerized infrastructure using AWS ECS, Docker, Kubernetes, and Amazon EKS at scale.</li>
-            <li>Handled cloud resources via AWS ECR, ElastiCache, Secrets Manager, Route 53, CloudWatch, IAM, and ACM.</li>
-            <li>Managed Kubernetes deployments using Helm Charts and monitored system performance with Prometheus and Grafana.</li>
-            <li>Administered databases including MongoDB, PostgreSQL, MariaDB, and RabbitMQ for messaging and data processing.</li>
-            <li>Implemented identity management with Keycloak and security scanning using Fortify for code compliance.</li>
-            <li>Built secure environments with AWS Client VPN and ELK Stack for centralized logging and monitoring.</li>
+            <li>Managed Kubernetes deployments using Helm Charts; monitored with Prometheus and Grafana.</li>
+            <li>Administered databases including MongoDB, PostgreSQL, MariaDB, and RabbitMQ.</li>
+            <li>Implemented Keycloak identity management and Fortify security scanning in delivery pipelines.</li>
+            <li>Built secure environments with AWS Client VPN and ELK Stack for centralized logging.</li>
           </ul>
           <div class="tl-tags">
             <span class="tl-tag">GitHub Actions</span><span class="tl-tag">EKS</span><span class="tl-tag">Helm</span>
-            <span class="tl-tag">Prometheus</span><span class="tl-tag">Grafana</span><span class="tl-tag">MongoDB</span>
-            <span class="tl-tag">Keycloak</span>
+            <span class="tl-tag">Prometheus</span><span class="tl-tag">Grafana</span><span class="tl-tag">Keycloak</span>
           </div>
         </div>
       </div>
@@ -547,19 +551,16 @@
             <div class="tl-date">Aug 2021 – Mar 2024</div>
           </div>
           <ul class="tl-bullets">
-            <li>Managed and optimized AWS infrastructure with hands-on experience in IAM, VPCs, Route 53, and EC2 for scalable deployments.</li>
-            <li>Containerized applications using EKS and Docker with image management via ECR.</li>
-            <li>Implemented continuous delivery using Argo CD for smooth and reliable application deployments.</li>
-            <li>Configured AWS Lambda for serverless workloads and AWS SQS for reliable async message queuing.</li>
-            <li>Secured infrastructure with AWS Network Firewall, WAF, and KMS; provided remote access via AWS Client VPN.</li>
-            <li>Administered AWS Organizations for multi-account governance and security compliance across business units.</li>
-            <li>Built event-driven architectures with EventBridge, SNS notifications, and SES for transactional email.</li>
-            <li>Handled incident management, vulnerability assessments using Prisma Cloud and Cortex, and AWS cost optimization.</li>
+            <li>Managed AWS infrastructure with hands-on experience in IAM, VPCs, Route 53, EC2, Lambda, and SQS.</li>
+            <li>Containerized applications using EKS and Docker; implemented continuous delivery with Argo CD.</li>
+            <li>Secured infrastructure with AWS Network Firewall, WAF, and KMS.</li>
+            <li>Administered AWS Organizations for multi-account governance across business units.</li>
+            <li>Built event-driven architectures with EventBridge, SNS, and SES.</li>
+            <li>Handled vulnerability assessments using Prisma Cloud and Cortex; AWS cost optimization across all environments.</li>
           </ul>
           <div class="tl-tags">
             <span class="tl-tag">AWS</span><span class="tl-tag">EKS</span><span class="tl-tag">Argo CD</span>
             <span class="tl-tag">Lambda</span><span class="tl-tag">EventBridge</span><span class="tl-tag">Prisma Cloud</span>
-            <span class="tl-tag">Terraform</span>
           </div>
         </div>
       </div>
@@ -568,22 +569,91 @@
   </div>
 </section>
 
-<!-- KEY STRENGTHS -->
-<section id="strengths">
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
   <div class="container">
-    <div class="section-label">Strengths</div>
+    <div class="section-label">Recognition</div>
     <div class="divider"></div>
-    <h2 class="section-title">Key Strengths</h2>
-    <p class="section-desc">What I bring to every team and every platform challenge.</p>
-    <div class="strengths-grid">
-      <div class="strength-item"><i class="fas fa-dharmachakra"></i> Containerization &amp; Kubernetes (EKS, OpenShift, Helm, ArgoCD)</div>
-      <div class="strength-item"><i class="fas fa-cloud"></i> AWS Cloud Architecture &amp; Multi-Account Management</div>
-      <div class="strength-item"><i class="fas fa-code-branch"></i> Infrastructure as Code (Terraform, Ansible)</div>
-      <div class="strength-item"><i class="fas fa-infinity"></i> CI/CD Pipeline Design &amp; GitOps Workflows</div>
-      <div class="strength-item"><i class="fas fa-fire-extinguisher"></i> Production Incident Management &amp; SRE Practices</div>
-      <div class="strength-item"><i class="fas fa-terminal"></i> Linux Administration &amp; Security Hardening</div>
-      <div class="strength-item"><i class="fas fa-users"></i> Cross-functional &amp; International Team Collaboration</div>
-      <div class="strength-item"><i class="fas fa-shield-halved"></i> Cloud Security &amp; Compliance</div>
+    <h2 class="section-title">Achievements</h2>
+    <p class="section-desc">Milestones and recognition across cloud engineering and training engagements.</p>
+    <div class="achieve-grid">
+      <div class="achieve-card">
+        <div class="achieve-icon">🌍</div>
+        <div class="achieve-title">International Onsite Deployment</div>
+        <div class="achieve-desc">Delivered mission-critical DevOps infrastructure support onsite in Oman, collaborating with cross-functional international teams across time zones.</div>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-icon">☁️</div>
+        <div class="achieve-title">AWS Certified Solutions Architect</div>
+        <div class="achieve-desc">Achieved AWS Certified Solutions Architect – Associate, validating deep expertise in designing distributed systems on AWS at enterprise scale.</div>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-icon">🏗️</div>
+        <div class="achieve-title">Multi-Account AWS Platform</div>
+        <div class="achieve-desc">Designed and implemented a fully governed multi-account AWS environment using Control Tower, IAM permission sets, and Transit Gateway for enterprise-wide connectivity.</div>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-icon">🔄</div>
+        <div class="achieve-title">Zero-Downtime GitOps Pipelines</div>
+        <div class="achieve-desc">Built end-to-end GitOps CI/CD pipelines with ArgoCD and Jenkins that reduced deployment time and eliminated manual intervention across Dev, Stage, and Production.</div>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-icon">🎓</div>
+        <div class="achieve-title">Cloud &amp; DevOps Trainer</div>
+        <div class="achieve-desc">Trained engineers and freshers on AWS, Kubernetes, Terraform, and CI/CD — practical, hands-on curriculum built from real production experience.</div>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-icon">🔐</div>
+        <div class="achieve-title">Enterprise Security Implementation</div>
+        <div class="achieve-desc">Led security hardening across cloud environments — WAF, KMS, Prisma Cloud scanning, Secrets Manager, and RBAC across multi-account AWS Organizations.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="container">
+    <div class="section-label">Learn &amp; Watch</div>
+    <div class="divider"></div>
+    <h2 class="section-title">Videos</h2>
+    <p class="section-desc">Short tutorials and explainers on AWS, DevOps, Kubernetes, and cloud engineering. More on YouTube.</p>
+    <div class="videos-grid">
+      <div class="video-card">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/videoseries?list=PLdpzxOOAlwvLNOxX0RfndiYSt1Le9azze" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-tag">AWS &amp; DevOps</div>
+          <div class="video-title">AWS Cloud &amp; DevOps Tutorials</div>
+          <div class="video-desc">Hands-on tutorials covering AWS services, Kubernetes, Terraform, and CI/CD pipelines from scratch to production.</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/videoseries?list=PLdpzxOOAlwvIcxgCUyBHVOcWs0Krjx5RO" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-tag">Kubernetes</div>
+          <div class="video-title">Kubernetes &amp; EKS Deep Dive</div>
+          <div class="video-desc">From container basics to production EKS clusters — Helm, ArgoCD, GitOps workflows, and real-world deployments explained clearly.</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/videoseries?list=PLdpzxOOAlwvI5b0596HSd1NEJL6GZcP_v" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-tag">Terraform &amp; IaC</div>
+          <div class="video-title">Terraform for Cloud Engineers</div>
+          <div class="video-desc">Infrastructure as Code from first principles — writing, planning, and applying Terraform for real AWS environments.</div>
+        </div>
+      </div>
+    </div>
+    <div class="videos-more">
+      <a href="https://www.youtube.com/@dasarigan" target="_blank" class="btn-outline" style="display:inline-flex;align-items:center;gap:0.5rem;">
+        <i class="fab fa-youtube"></i> More on YouTube
+      </a>
     </div>
   </div>
 </section>
@@ -591,77 +661,116 @@
 <!-- FAQ -->
 <section id="faq">
   <div class="container">
-    <div class="section-label">FAQ</div>
+    <div class="section-label">Quick Facts</div>
     <div class="divider"></div>
     <h2 class="section-title">Frequently Asked Questions</h2>
-    <p class="section-desc">Common questions about my background and how I work.</p>
+    <p class="section-desc">Common questions about my background, training, and how to work with me.</p>
     <div class="faq-list">
-
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          What is your primary area of expertise? <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-a">
-          My core expertise is AWS cloud infrastructure and Kubernetes orchestration. I specialize in designing
-          multi-account AWS environments, managing EKS clusters with Helm and ArgoCD, and building end-to-end
-          CI/CD pipelines — all backed by Terraform for Infrastructure as Code.
+        <button class="faq-q" onclick="toggleFaq(this)">Who is Dasari Ganesh? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Dasari Ganesh is a Senior Platform Engineer and Cloud &amp; DevOps trainer with 6+ years of hands-on experience in AWS cloud engineering, Kubernetes orchestration, CI/CD automation, and enterprise infrastructure. He trains engineers and teams on modern cloud practices and has delivered production infrastructure for multiple enterprises including international onsite work in Oman.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What does Dasari Ganesh specialise in? <span class="faq-icon">+</span></button>
+        <div class="faq-a">His core specialisation is AWS cloud architecture and Kubernetes orchestration. He designs multi-account AWS environments, manages EKS clusters with Helm and ArgoCD, builds GitOps CI/CD pipelines, and automates infrastructure with Terraform — and teaches all of it in a practical, hands-on way.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What training courses or topics does he cover? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Training topics include: AWS fundamentals to advanced architecture, Kubernetes and EKS from scratch, Terraform and Ansible for IaC, Jenkins and GitHub Actions CI/CD pipelines, ArgoCD and GitOps, cloud security best practices, Prometheus/Grafana monitoring, and Python/Bash scripting for DevOps automation.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What certifications does he hold? <span class="faq-icon">+</span></button>
+        <div class="faq-a">He holds AWS Certified Solutions Architect – Associate, AWS Well Architected Proficient – Associate, and Microsoft Azure Fundamentals (AZ-900). He continuously keeps skills current with the latest AWS releases and DevOps best practices.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Is training available online or in person? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Both. Online sessions are conducted via Google Meet and can be booked directly through the availability calendar on this page. In-person training is available for institutes and corporate teams — contact via email to discuss requirements and scheduling.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How can I book a session or get in touch? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Use the availability calendar on this page to pick a free slot and request a meeting — you'll get a Google Meet invite by email. Alternatively, email at dasariganesh733@gmail.com or connect via LinkedIn. Responses within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVAILABILITY -->
+<section id="availability">
+  <div class="container">
+    <div class="section-label">When to Reach Me</div>
+    <div class="divider"></div>
+    <h2 class="section-title">Availability</h2>
+    <p class="section-desc">Pick a free slot on the calendar and send a meeting request. You'll get a Google Meet invite by email.</p>
+    <div class="avail-wrapper">
+      <div class="avail-info">
+        <div class="tz-note"><i class="fas fa-clock"></i> <strong>Office hours:</strong> Monday – Friday, 9:00 AM – 6:00 PM IST</div>
+        <p>Click any <strong style="color:var(--accent3)">available</strong> day on the calendar, fill in your details, and request a time. I'll confirm with a Google Meet link sent to your email.</p>
+        <p>For corporate training or batch sessions, use the contact form below or email directly to discuss custom scheduling.</p>
+        <div class="calendar">
+          <div class="cal-header">
+            <h3 id="calMonthYear"></h3>
+            <div class="cal-nav">
+              <button onclick="changeMonth(-1)">&#8249;</button>
+              <button onclick="changeMonth(1)">&#8250;</button>
+            </div>
+          </div>
+          <div class="cal-days-header">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="cal-days" id="calDays"></div>
         </div>
       </div>
 
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          Are you open to remote or onsite roles? <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-a">
-          Yes — I'm open to both remote and onsite positions. I have international onsite experience, having delivered
-          DevOps support in Oman for a cross-functional team. I'm comfortable working across time zones and in
-          fast-paced global environments.
-        </div>
+      <div class="booking-form">
+        <h3>Book a Meeting</h3>
+        <p>Choose a time and send a request. I'll accept and you'll get a Google Meet invite.</p>
+        <div class="selected-time" id="selectedTimeDisplay">📅 Select a date from the calendar</div>
+        <form id="bookingForm" onsubmit="submitBooking(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name *</label>
+              <input type="text" id="bName" placeholder="Full name" required />
+            </div>
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" id="bEmail" placeholder="your@email.com" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Start Time</label>
+              <select id="bTime">
+                <option>09:00 AM</option><option>09:30 AM</option><option>10:00 AM</option>
+                <option>10:30 AM</option><option>11:00 AM</option><option>11:30 AM</option>
+                <option>12:00 PM</option><option>02:00 PM</option><option>02:30 PM</option>
+                <option>03:00 PM</option><option>03:30 PM</option><option>04:00 PM</option>
+                <option>04:30 PM</option><option>05:00 PM</option><option>05:30 PM</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Duration</label>
+              <select id="bDuration">
+                <option>30 minutes</option><option>1 hour</option><option>1.5 hours</option><option>2 hours</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group mb75">
+            <label>Topic *</label>
+            <input type="text" id="bTopic" placeholder="e.g. AWS training, Kubernetes session, DevOps consulting" required />
+          </div>
+          <div class="form-group mb75">
+            <label>Company / LinkedIn (optional)</label>
+            <input type="text" id="bCompany" placeholder="Company name or LinkedIn URL" />
+          </div>
+          <div class="form-group mb75">
+            <label>Note (optional)</label>
+            <textarea id="bNote" placeholder="Anything I should know beforehand"></textarea>
+          </div>
+          <button type="submit" class="btn-book">Request This Time</button>
+          <div class="form-note">I'll email you to confirm the meeting. Your details are only used to arrange this session.</div>
+          <div class="success-msg" id="bookSuccess">✅ Request sent! Check your inbox — I'll confirm with a Google Meet link shortly.</div>
+        </form>
       </div>
-
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          What cloud certifications do you hold? <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-a">
-          I hold three cloud certifications: AWS Certified Solutions Architect – Associate, AWS Well Architected
-          Proficient – Associate, and Microsoft Azure Fundamentals (AZ-900). I actively keep my skills current
-          with the latest AWS service releases and best practices.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          Do you have experience with multi-cloud environments? <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-a">
-          My primary cloud is AWS with deep hands-on experience across 20+ services. I also hold the Azure AZ-900
-          certification. I'm experienced with cloud-agnostic tools like Terraform, Kubernetes, and Ansible that
-          work seamlessly across providers.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          How do you approach production incidents? <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-a">
-          I follow SRE practices — structured incident response with clear severity classification, rapid triage,
-          and blameless post-mortems. I use CloudWatch, Prometheus, and ELK Stack for proactive monitoring so
-          most issues are caught before they impact end users.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          How can I reach you for a collaboration or opportunity? <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-a">
-          Best way is via email at dasariganesh733@gmail.com or through my LinkedIn profile. I typically respond
-          within 24 hours and I'm happy to discuss new roles, consulting work, or interesting infrastructure challenges.
-        </div>
-      </div>
-
     </div>
   </div>
 </section>
@@ -669,34 +778,76 @@
 <!-- CONTACT -->
 <section id="contact">
   <div class="container">
-    <div class="section-label" style="text-align:center;">Get In Touch</div>
-    <div class="divider" style="margin:0.5rem auto 1rem;"></div>
+    <div class="section-label">Get In Touch</div>
+    <div class="divider"></div>
     <h2 class="section-title">Let's Work Together</h2>
-    <p class="section-desc" style="margin:0 auto;">
-      Open to new opportunities, consulting engagements, and interesting infrastructure challenges.
-    </p>
-    <div class="contact-cards">
-      <a href="mailto:dasariganesh733@gmail.com" class="contact-card">
-        <i class="fas fa-envelope"></i> dasariganesh733@gmail.com
-      </a>
-      <a href="tel:+917013245325" class="contact-card">
-        <i class="fas fa-phone"></i> +91 70132 45325
-      </a>
-      <a href="https://www.linkedin.com/in/dasari-ganesh-8b9608225" target="_blank" class="contact-card">
-        <i class="fab fa-linkedin-in"></i> LinkedIn Profile
-      </a>
-    </div>
-    <div class="cta-banner">
-      <h3>🚀 Available for New Opportunities</h3>
-      <p>Senior Platform Engineer open to full-time roles, contract work, and consulting engagements.</p>
-      <a href="mailto:dasariganesh733@gmail.com" class="btn-primary">Send Me an Email</a>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>Looking for a Cloud &amp; DevOps trainer for your institute or team? Need consulting on AWS architecture, Kubernetes setup, or CI/CD pipelines? Or just have a question? Send me a message.</p>
+        <p>I work with training institutes, corporate teams, and individual engineers. Whether it's a one-time session, a full course, or an ongoing consulting engagement — I'd be glad to hear from you.</p>
+        <div class="contact-links">
+          <a href="mailto:dasariganesh733@gmail.com" class="contact-link">
+            <i class="fas fa-envelope"></i> dasariganesh733@gmail.com
+          </a>
+          <a href="tel:+917013245325" class="contact-link">
+            <i class="fas fa-phone"></i> +91 70132 45325
+          </a>
+          <a href="https://www.linkedin.com/in/dasari-ganesh-8b9608225" target="_blank" class="contact-link">
+            <i class="fab fa-linkedin-in"></i> LinkedIn Profile
+          </a>
+          <a href="mailto:dasariganesh733@gmail.com?subject=Meeting Request" class="contact-link">
+            <i class="fas fa-video"></i> Request a Google Meet
+          </a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Send a Message</h3>
+        <p>Questions, training enquiries, job opportunities, or anything else.</p>
+        <form id="contactForm" onsubmit="submitContact(event)">
+          <div class="form-row mb75">
+            <div class="form-group">
+              <label>Your Name *</label>
+              <input type="text" id="cName" placeholder="Full name" required />
+            </div>
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" id="cEmail" placeholder="your@email.com" required />
+            </div>
+          </div>
+          <div class="form-group mb75">
+            <label>What's it about?</label>
+            <select id="cSubject">
+              <option>Training Enquiry</option>
+              <option>AWS Consulting</option>
+              <option>DevOps Consulting</option>
+              <option>Job Opportunity</option>
+              <option>A Question</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group mb75">
+            <label>Company / LinkedIn (optional)</label>
+            <input type="text" id="cCompany" placeholder="Company name or LinkedIn URL" />
+          </div>
+          <div class="form-group mb75">
+            <label>Phone (optional)</label>
+            <input type="tel" id="cPhone" placeholder="+91 00000 00000" />
+          </div>
+          <div class="form-group mb75">
+            <label>Message *</label>
+            <textarea id="cMessage" placeholder="What would you like to tell me?" style="min-height:100px;" required></textarea>
+          </div>
+          <button type="submit" class="btn-send">Send Message</button>
+          <div class="success-msg" id="contactSuccess">✅ Message sent! I'll get back to you within 24 hours.</div>
+        </form>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <p>© 2025 Dasari Ganesh · Senior Platform Engineer · Hosted on GitHub Pages</p>
+  <p>© 2025 Dasari Ganesh · Senior Platform Engineer — Cloud &amp; DevOps · Hosted on GitHub Pages</p>
 </footer>
 
 <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
@@ -704,41 +855,135 @@
 </button>
 
 <script>
-  // FAQ accordion
+  // ── FAQ ──
   function toggleFaq(btn) {
     const ans = btn.nextElementSibling;
-    const isOpen = ans.classList.contains('open');
+    const open = ans.classList.contains('open');
     document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
     document.querySelectorAll('.faq-q').forEach(q => q.classList.remove('open'));
-    if (!isOpen) { ans.classList.add('open'); btn.classList.add('open'); }
+    if (!open) { ans.classList.add('open'); btn.classList.add('open'); }
   }
 
-  // Animated counters
-  function animateCounters() {
-    document.querySelectorAll('.stat-num[data-target]').forEach(el => {
-      const target = +el.dataset.target;
-      const suffix = el.dataset.suffix || '';
-      let cur = 0;
-      const step = Math.max(target / 50, 0.1);
-      const t = setInterval(() => {
-        cur = Math.min(cur + step, target);
-        el.textContent = Math.floor(cur) + (cur >= target ? suffix : '');
-        if (cur >= target) clearInterval(t);
-      }, 35);
-    });
-  }
-  let counted = false;
-  new IntersectionObserver(entries => {
-    if (entries[0].isIntersecting && !counted) { counted = true; animateCounters(); }
-  }, { threshold: 0.3 }).observe(document.getElementById('stats'));
+  // ── CALENDAR ──
+  let currentDate = new Date();
+  let selectedDate = null;
 
-  // Scroll-to-top button
+  function renderCalendar() {
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+    const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    document.getElementById('calMonthYear').textContent = monthNames[month] + ' ' + year;
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const today = new Date();
+    const container = document.getElementById('calDays');
+    container.innerHTML = '';
+
+    for (let i = 0; i < firstDay; i++) {
+      const el = document.createElement('div');
+      el.className = 'cal-day empty';
+      container.appendChild(el);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const el = document.createElement('div');
+      el.textContent = d;
+      const date = new Date(year, month, d);
+      const dow = date.getDay();
+      const isPast = date < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+      if (isPast || dow === 0 || dow === 6) {
+        el.className = 'cal-day busy';
+      } else {
+        el.className = 'cal-day available';
+        if (date.toDateString() === today.toDateString()) el.classList.add('today');
+        el.onclick = () => selectDate(el, date);
+      }
+      container.appendChild(el);
+    }
+  }
+
+  function selectDate(el, date) {
+    document.querySelectorAll('.cal-day.selected').forEach(e => e.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedDate = date;
+    const opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('selectedTimeDisplay').textContent = '📅 ' + date.toLocaleDateString('en-IN', opts);
+  }
+
+  function changeMonth(dir) {
+    currentDate.setMonth(currentDate.getMonth() + dir);
+    renderCalendar();
+  }
+
+  renderCalendar();
+
+  // ── BOOKING FORM ──
+  function submitBooking(e) {
+    e.preventDefault();
+    const name = document.getElementById('bName').value;
+    const email = document.getElementById('bEmail').value;
+    const time = document.getElementById('bTime').value;
+    const duration = document.getElementById('bDuration').value;
+    const topic = document.getElementById('bTopic').value;
+    const company = document.getElementById('bCompany').value;
+    const note = document.getElementById('bNote').value;
+    const dateStr = selectedDate ? selectedDate.toLocaleDateString('en-IN', {weekday:'long',year:'numeric',month:'long',day:'numeric'}) : 'Date not selected';
+
+    const subject = encodeURIComponent('Meeting Request: ' + topic);
+    const body = encodeURIComponent(
+      'Meeting Request\n\nFrom: ' + name +
+      '\nEmail: ' + email +
+      '\nDate: ' + dateStr +
+      '\nTime: ' + time +
+      '\nDuration: ' + duration +
+      '\nTopic: ' + topic +
+      (company ? '\nCompany/LinkedIn: ' + company : '') +
+      (note ? '\nNote: ' + note : '') +
+      '\n\nPlease confirm with a Google Meet link.'
+    );
+
+    window.location.href = 'mailto:dasariganesh733@gmail.com?subject=' + subject + '&body=' + body;
+    document.getElementById('bookSuccess').style.display = 'block';
+    document.getElementById('bookingForm').reset();
+    document.getElementById('selectedTimeDisplay').textContent = '📅 Select a date from the calendar';
+    selectedDate = null;
+    document.querySelectorAll('.cal-day.selected').forEach(e => e.classList.remove('selected'));
+  }
+
+  // ── CONTACT FORM ──
+  function submitContact(e) {
+    e.preventDefault();
+    const name = document.getElementById('cName').value;
+    const email = document.getElementById('cEmail').value;
+    const subject = document.getElementById('cSubject').value;
+    const company = document.getElementById('cCompany').value;
+    const phone = document.getElementById('cPhone').value;
+    const message = document.getElementById('cMessage').value;
+
+    const mailSubject = encodeURIComponent(subject + ' — ' + name);
+    const mailBody = encodeURIComponent(
+      'Name: ' + name +
+      '\nEmail: ' + email +
+      '\nSubject: ' + subject +
+      (company ? '\nCompany/LinkedIn: ' + company : '') +
+      (phone ? '\nPhone: ' + phone : '') +
+      '\n\nMessage:\n' + message
+    );
+
+    window.location.href = 'mailto:dasariganesh733@gmail.com?subject=' + mailSubject + '&body=' + mailBody;
+    document.getElementById('contactSuccess').style.display = 'block';
+    document.getElementById('contactForm').reset();
+  }
+
+  // ── SCROLL TOP ──
   const scrollBtn = document.getElementById('scrollTop');
   window.addEventListener('scroll', () => {
     scrollBtn.style.display = window.scrollY > 400 ? 'flex' : 'none';
   });
 
-  // Active nav link on scroll
+  // ── ACTIVE NAV ──
   const sections = document.querySelectorAll('section[id]');
   const navAs = document.querySelectorAll('.nav-links a');
   window.addEventListener('scroll', () => {
